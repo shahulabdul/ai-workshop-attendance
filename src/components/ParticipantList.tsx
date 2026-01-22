@@ -33,7 +33,7 @@ export const ParticipantList: React.FC<ParticipantListProps> = ({
         
         <button
           onClick={onAddNew}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center gap-2"
+          className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           Add Participant
@@ -49,7 +49,7 @@ export const ParticipantList: React.FC<ParticipantListProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search participants..."
-              className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600"
             />
           </div>
         </div>
@@ -62,7 +62,7 @@ export const ParticipantList: React.FC<ParticipantListProps> = ({
             {!searchTerm && (
               <button
                 onClick={onAddNew}
-                className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                className="px-6 py-3 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
               >
                 Add Your First Participant
               </button>
@@ -90,7 +90,7 @@ export const ParticipantList: React.FC<ParticipantListProps> = ({
                   <div className="flex gap-2">
                     <button
                       onClick={() => onEdit(participant)}
-                      className="text-blue-600 hover:text-blue-800 transition-colors"
+                      className="text-red-600 hover:text-red-800 transition-colors"
                     >
                       <Edit className="h-4 w-4" />
                     </button>
