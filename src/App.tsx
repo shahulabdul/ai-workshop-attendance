@@ -1,23 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { Users, Calendar, CheckSquare, BarChart3, Download, Upload, Brain } from 'lucide-react';
+import { Users, Calendar, CheckSquare, BarChart3, Download, Upload, Brain, Speaker } from 'lucide-react';
 import { Dashboard } from './components/Dashboard';
 import { ParticipantList } from './components/ParticipantList';
 import { SessionList } from './components/SessionList';
 import { AttendanceTracker } from './components/AttendanceTracker';
+import { MiSoundbarInterface, DEFAULT_SETTINGS } from './components/MiSoundbarInterface';
 import { ParticipantForm } from './components/ParticipantForm';
 import { SessionForm } from './components/SessionForm';
-import { Participant, Session, AttendanceRecord } from './types';
+import { Participant, Session, AttendanceRecord, MiSoundbarSettings } from './types';
 import { storage } from './utils/storage';
 import { generateId, getAttendanceStats, updateParticipantStats, updateSessionStats } from './utils/helpers';
 
-type TabType = 'dashboard' | 'participants' | 'sessions' | 'attendance';
+type TabType = 'dashboard' | 'participants' | 'sessions' | 'attendance' | 'mi-soundbar';
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [attendance, setAttendance] = useState<AttendanceRecord[]>([]);
-  
+  const [miSoundbar, setMiSoundbar] = useState<MiSoundbarSettings>(DEFAULT_SETTINGS);
+
   // Form states
   const [showParticipantForm, setShowParticipantForm] = useState(false);
   const [showSessionForm, setShowSessionForm] = useState(false);
@@ -29,10 +31,14 @@ function App() {
     const loadedParticipants = storage.getParticipants();
     const loadedSessions = storage.getSessions();
     const loadedAttendance = storage.getAttendance();
-    
+    const loadedMiSoundbar = storage.getMiSoundbar();
+
     setParticipants(updateParticipantStats(loadedParticipants, loadedSessions, loadedAttendance));
     setSessions(updateSessionStats(loadedSessions, loadedAttendance));
     setAttendance(loadedAttendance);
+    if (loadedMiSoundbar) {
+      setMiSoundbar(loadedMiSoundbar);
+    }
   }, []);
 
   // Save data whenever state changes
@@ -47,6 +53,10 @@ function App() {
   useEffect(() => {
     storage.saveAttendance(attendance);
   }, [attendance]);
+
+  useEffect(() => {
+    storage.saveMiSoundbar(miSoundbar);
+  }, [miSoundbar]);
 
   // Participant management
   const handleAddParticipant = (participant: Participant) => {
@@ -145,10 +155,14 @@ function App() {
           const loadedParticipants = storage.getParticipants();
           const loadedSessions = storage.getSessions();
           const loadedAttendance = storage.getAttendance();
-          
+          const loadedMiSoundbar = storage.getMiSoundbar();
+
           setParticipants(updateParticipantStats(loadedParticipants, loadedSessions, loadedAttendance));
           setSessions(updateSessionStats(loadedSessions, loadedAttendance));
           setAttendance(loadedAttendance);
+          if (loadedMiSoundbar) {
+            setMiSoundbar(loadedMiSoundbar);
+          }
           
           alert('Data imported successfully!');
         } catch (error) {
@@ -167,6 +181,7 @@ function App() {
     { id: 'participants', label: 'Participants', icon: Users },
     { id: 'sessions', label: 'Sessions', icon: Calendar },
     { id: 'attendance', label: 'Attendance', icon: CheckSquare },
+    { id: 'mi-soundbar', label: 'Mi Soundbar', icon: Speaker },
   ];
 
   return (
@@ -268,6 +283,13 @@ function App() {
             sessions={sessions}
             attendance={attendance}
             onMarkAttendance={handleMarkAttendance}
+          />
+        )}
+
+        {activeTab === 'mi-soundbar' && (
+          <MiSoundbarInterface
+            settings={miSoundbar}
+            onSettingsChange={setMiSoundbar}
           />
         )}
       </main>

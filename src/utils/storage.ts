@@ -1,9 +1,10 @@
-import { Participant, Session, AttendanceRecord } from '../types';
+import { Participant, Session, AttendanceRecord, MiSoundbarSettings } from '../types';
 
 const STORAGE_KEYS = {
   PARTICIPANTS: 'ai_workshop_participants',
   SESSIONS: 'ai_workshop_sessions',
   ATTENDANCE: 'ai_workshop_attendance',
+  MI_SOUNDBAR: 'ai_workshop_mi_soundbar',
 };
 
 export const storage = {
@@ -43,6 +44,7 @@ export const storage = {
       participants: storage.getParticipants(),
       sessions: storage.getSessions(),
       attendance: storage.getAttendance(),
+      miSoundbar: storage.getMiSoundbar(),
       exportDate: new Date().toISOString(),
     };
   },
@@ -52,5 +54,16 @@ export const storage = {
     if (data.participants) storage.saveParticipants(data.participants);
     if (data.sessions) storage.saveSessions(data.sessions);
     if (data.attendance) storage.saveAttendance(data.attendance);
+    if (data.miSoundbar) storage.saveMiSoundbar(data.miSoundbar);
+  },
+
+  // Mi Soundbar
+  getMiSoundbar: (): MiSoundbarSettings | null => {
+    const data = localStorage.getItem(STORAGE_KEYS.MI_SOUNDBAR);
+    return data ? JSON.parse(data) : null;
+  },
+
+  saveMiSoundbar: (settings: MiSoundbarSettings) => {
+    localStorage.setItem(STORAGE_KEYS.MI_SOUNDBAR, JSON.stringify(settings));
   },
 };
